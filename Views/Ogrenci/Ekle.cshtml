@@ -1,0 +1,22 @@
+@model List<Ogrenci>
+
+<h1>Ogrenci Ekleme Sayfası</h1>
+<form method="post" action="/Ogrenci/Ekle">
+    <div class="mb-3">
+        <label for="Id" class="form-label">Ogrenci ID</label>
+        <input type="number" class="form-control" id="Id" name="Id" required>
+    </div>
+    <div class="mb-3">
+        <label for="Ad" class="form-label">Ogrenci Adı</label>
+        <input type="text" class="form-control" id="Ad" name="Ad" required>
+    </div>
+    <div class="mb-3">
+        <label for="Soyad" class="form-label">Ogrenci Soyadı</label>
+        <input type="text" class="form-control" id="Soyad" name="Soyad" required>
+    </div>
+    <div class="mb-3">
+        <label for="Sinif" class="form-label">Sınıf</label>
+        <input type="text" class="form-control" id="Sinif" name="Sinif" required>
+    </div>
+    <button type="submit" class="btn btn-primary">Ekle</button>
+</form>

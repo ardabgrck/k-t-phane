@@ -1,0 +1,33 @@
+﻿@model List<Ogrenci>
+
+<h1 style="align-items: center;">Öğrenciler Sayfası</h1>
+
+<a href="/Ogrenci/Ekle" class="btn btn-primary">Yeni Öğrenci Ekle</a>
+
+<div class="container mt-4">
+    <div class="row">
+        @foreach (var ogrenci in Model)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-primary text-white">
+                        Öğrenci Bilgisi
+                    </div>
+                    <div class="card-body">
+                        <p><strong>ID:</strong> @ogrenci.Id</p>
+                        <p><strong>Ad:</strong> @ogrenci.Ad</p>
+                        <p><strong>Soyad:</strong> @ogrenci.Soyad</p>
+                        <p><strong>Sınıf:</strong> @ogrenci.Sinif</p>
+                    </div>
+                    <div class="card-footer text-end">
+                        <a asp-controller="Ogrenci" asp-action="Guncelle" asp-route-id="@ogrenci.Id">Güncelle</a>
+
+                        <form method="post" asp-controller="Ogrenci" asp-action="Sil" asp-route-id="@ogrenci.Id">
+                            <button type="submit" class="btn btn-sm btn-danger">Sil</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
